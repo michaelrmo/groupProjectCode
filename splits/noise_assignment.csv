@@ -1,0 +1,7 @@
+file,type,sr,numSamples,durationSeconds,trainStart,trainEnd,testStart,testEnd
+doing_the_dishes.wav,seen,16000,1522930,95.2,0,761465,761465,1522930
+exercise_bike.wav,seen,16000,980062,61.3,0,490031,490031,980062
+running_tap.wav,seen,16000,978488,61.2,0,489244,489244,978488
+dude_miaowing.wav,unseen,16000,988891,61.8,,,0,988891
+white_noise.wav,unseen,16000,960000,60.0,,,0,960000
+pink_noise.wav,unseen,16000,960000,60.0,,,0,960000
