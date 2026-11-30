@@ -18,10 +18,12 @@ UNSEEN_NOISE = ["dude_miaowing", "white_noise", "pink_noise"]       # test only,
 SR = 16000
 CLIP_SAMPLES = 16000      
 N_FFT = 400             
-HOP = 160                
+HOP = 160
+N_FRAMES = 1 + CLIP_SAMPLES // HOP   # 101 time frames per clip, basically accounting for padding
 N_MELS = 40               
 N_CHUNKS = 5              
-PCEN_TS = [0.06, 0.1, 0.2, 0.4]  
+PCEN_TS = [0.06, 0.1, 0.2, 0.4]
+MINIROCKET_KERNELS = 10000
 
 # Hyperparameter things
 C_GRID = [0.001, 0.01, 0.1, 1, 10, 100]
@@ -48,3 +50,5 @@ CLIPS_CSV = "./splits/clips.csv"
 NOISE_CSV = "./splits/noise_assignment.csv"
 FIGURES_DIR = "./figures"
 RESULTS_DIR = "./results"
+FEATURES_DIR = "./features"
+MODELS_DIR = "./models"
