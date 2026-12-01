@@ -1,0 +1,152 @@
+{
+  "date": "2026-11-30",
+  "seed": 0,
+  "testSeeds": [
+    0,
+    1,
+    2
+  ],
+  "stopMissTarget": 0.02,
+  "cvFolds": 5,
+  "cGrid": [
+    0.001,
+    0.01,
+    0.1,
+    1,
+    10,
+    100
+  ],
+  "alphaGrid": [
+    0.001,
+    0.004641588833612777,
+    0.021544346900318832,
+    0.1,
+    0.46415888336127775,
+    2.154434690031882,
+    10.0,
+    46.41588833612773,
+    215.44346900318823,
+    1000.0
+  ],
+  "miniRocketDecision": "model 4 kept, not swapped for the model 3 fallback",
+  "models": {
+    "model0": {
+      "name": "0 dummy",
+      "features": "logmel_cs",
+      "parameter": "none",
+      "value": null,
+      "timeConstant": null,
+      "cvMacroF1": 0.018989529869035383,
+      "stopThreshold": null
+    },
+    "model1": {
+      "name": "1 log-mel",
+      "features": "logmel_cs",
+      "parameter": "C",
+      "value": 0.1,
+      "timeConstant": null,
+      "cvMacroF1": 0.639387239133644,
+      "stopThreshold": 0.01923183910548687
+    },
+    "model2": {
+      "name": "2 CMVN",
+      "features": "cmvn_cs",
+      "parameter": "C",
+      "value": 0.01,
+      "timeConstant": null,
+      "cvMacroF1": 0.42542706459124807,
+      "stopThreshold": 0.01027707103639841
+    },
+    "model3": {
+      "name": "3 PCEN (T = 0.4 s)",
+      "features": "pcen0.4_cs",
+      "parameter": "C",
+      "value": 0.1,
+      "timeConstant": 0.4,
+      "cvMacroF1": 0.6996842026615776,
+      "stopThreshold": 0.008035626262426376
+    },
+    "model4": {
+      "name": "4 PCEN + MiniRocket (T = 0.2 s)",
+      "features": "pcen0.2_grid",
+      "parameter": "alpha",
+      "value": 4641.588833612777,
+      "timeConstant": 0.2,
+      "cvMacroF1": 0.9006277860133025,
+      "stopThreshold": -0.6402621865272522
+    },
+    "model5": {
+      "name": "5 log-mel + augmentation",
+      "features": "logmel_cs",
+      "parameter": "C",
+      "value": 0.01,
+      "timeConstant": null,
+      "cvMacroF1": 0.6345162075746927,
+      "stopThreshold": 0.021409746259450912
+    },
+    "model6": {
+      "name": "6 YAMNet",
+      "features": "yamnet",
+      "parameter": "C",
+      "value": 0.1,
+      "timeConstant": null,
+      "cvMacroF1": 0.5052840708418136,
+      "stopThreshold": 0.0065047284588217735
+    }
+  },
+  "features": {
+    "sr": 16000,
+    "clipSamples": 16000,
+    "nFft": 400,
+    "hop": 160,
+    "nMels": 40,
+    "nChunks": 5,
+    "logMelRef": 1.0,
+    "logMelTopDb": null,
+    "pcenTimeConstantsTried": [
+      0.06,
+      0.1,
+      0.2,
+      0.4
+    ],
+    "miniRocketKernels": 10000
+  },
+  "testConditions": {
+    "gainsDb": [
+      -30,
+      -20,
+      -10,
+      10
+    ],
+    "fadeDb": [
+      -20,
+      0
+    ],
+    "snrsDb": [
+      20,
+      10,
+      0
+    ],
+    "seenNoise": [
+      "doing_the_dishes",
+      "exercise_bike",
+      "running_tap"
+    ],
+    "unseenNoise": [
+      "dude_miaowing",
+      "white_noise",
+      "pink_noise"
+    ]
+  },
+  "augmentation": {
+    "gainDb": [
+      -30,
+      10
+    ],
+    "snrDb": [
+      0,
+      30
+    ],
+    "shareWithNoise": 0.5
+  }
+}

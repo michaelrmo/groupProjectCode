@@ -27,7 +27,7 @@ MINIROCKET_KERNELS = 10000
 
 # Hyperparameter things
 C_GRID = [0.001, 0.01, 0.1, 1, 10, 100]
-ALPHA_GRID = list(np.logspace(-3, 3, 10))
+ALPHA_GRID = list(np.logspace(-3, 3, 10)) #https://www.sktime.net/docs/examples/transformation/minirocket/
 CV_FOLDS = 5
 
 # Thresholds

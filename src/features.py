@@ -81,9 +81,9 @@ def chunkedStats(grid):
     return np.concatenate(chunkMeans + [bandStds]).astype("float32")
 
 
-# Turns PCEN grids into MiniRocket features (9,996 numbers per clip) for model 4
-# miniRocket has to be fitted already. It's done in batches because sktime gives back a big float64 table,
-# and each batch gets turned into float32 straight away to halve the memory
+# Turns PCEN grids into MiniRocket features (9996 numbers per clip) for model 4
+# miniRocket has to be fitted already. Its done in batches because sktime gives back a big float64 table,
+# and each batch gets turned into float32 straight away to halve the memory (32gb of ram is not enough gng)
 def miniRocketFeatures(miniRocket, grids, batchSize=5000):
     batches = []
     for start in range(0, len(grids), batchSize):
@@ -92,6 +92,20 @@ def miniRocketFeatures(miniRocket, grids, batchSize=5000):
         batches.append(np.asarray(batchFeatures, dtype="float32"))
 
     return np.concatenate(batches)
+
+
+# Runs model 4's three steps in order on some PCEN grids: MiniRocket, then the scaler, then the ridge
+# model4 is the dictionary saved by notebook 4. Gives back the ridge's score for every word (one column per word)
+def model4Scores(model4, grids):
+    features = miniRocketFeatures(model4["miniRocket"], grids)
+    scaled = model4["scaler"].transform(features)
+    return model4["ridge"].decision_function(scaled)
+
+
+# Model 4's predicted word for each grid, the word with the highest score
+def model4Predict(model4, grids):
+    scores = model4Scores(model4, grids)
+    return model4["ridge"].classes_[np.argmax(scores, axis=1)]
 
 
 # Loads the pretrained YAMNet model from tensorflow hub, the import in the function is weird yes
