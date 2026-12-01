@@ -1,0 +1,13 @@
+file,clip,condition,noiseFile,model0,model1,model2,model3,model4,model5,model6
+stop1_clean.wav,./data/stop/a8e25ebb_nohash_1.wav,clean,,yes,stop,stop,stop,stop,stop,stop
+stop2_clean.wav,./data/stop/c7dc7278_nohash_3.wav,clean,,yes,stop,stop,stop,stop,stop,stop
+stop1_gain_-20_dB.wav,./data/stop/a8e25ebb_nohash_1.wav,gain -20 dB,,yes,stop,stop,stop,stop,stop,stop
+stop2_gain_-20_dB.wav,./data/stop/c7dc7278_nohash_3.wav,gain -20 dB,,yes,stop,stop,stop,stop,stop,stop
+stop1_gain_-30_dB.wav,./data/stop/a8e25ebb_nohash_1.wav,gain -30 dB,,yes,stop,stop,stop,stop,stop,stop
+stop2_gain_-30_dB.wav,./data/stop/c7dc7278_nohash_3.wav,gain -30 dB,,yes,stop,stop,stop,stop,stop,stop
+stop1_fade_-20_to_0_dB.wav,./data/stop/a8e25ebb_nohash_1.wav,fade -20 to 0 dB,,yes,stop,stop,stop,stop,stop,stop
+stop2_fade_-20_to_0_dB.wav,./data/stop/c7dc7278_nohash_3.wav,fade -20 to 0 dB,,yes,stop,stop,stop,stop,stop,stop
+stop1_seen_noise_0_dB.wav,./data/stop/a8e25ebb_nohash_1.wav,seen noise 0 dB,exercise_bike.wav,yes,stop,stop,stop,up,stop,stop
+stop2_seen_noise_0_dB.wav,./data/stop/c7dc7278_nohash_3.wav,seen noise 0 dB,running_tap.wav,yes,stop,stop,stop,off,stop,yes
+stop1_unseen_noise_0_dB.wav,./data/stop/a8e25ebb_nohash_1.wav,unseen noise 0 dB,white_noise.wav,yes,stop,stop,stop,go,stop,yes
+stop2_unseen_noise_0_dB.wav,./data/stop/c7dc7278_nohash_3.wav,unseen noise 0 dB,white_noise.wav,yes,stop,stop,stop,off,stop,yes
